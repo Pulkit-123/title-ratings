@@ -1,0 +1,106 @@
+{
+  "manifest_version": 3,
+  "name": "Title Ratings",
+  "version": "0.27.0",
+  "description": "IMDb, Rotten Tomatoes and more on title tiles of popular streaming sites, using your own free TMDB and MDBList keys.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://api.themoviedb.org/*",
+    "https://api.mdblist.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Title Ratings",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "options_page": "options.html",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.netflix.com/*"
+      ],
+      "js": [
+        "netflix.js",
+        "badge.js",
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://www.primevideo.com/*"
+      ],
+      "js": [
+        "primevideo.js",
+        "badge.js",
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://www.hotstar.com/*",
+        "https://www.jiohotstar.com/*",
+        "https://tv.apple.com/*",
+        "https://www.crunchyroll.com/*",
+        "https://www.sonyliv.com/*",
+        "https://www.zee5.com/*",
+        "https://www.manoramamax.com/*",
+        "https://watch.plex.tv/*",
+        "https://www.viki.com/*",
+        "https://mubi.com/*",
+        "https://www.hoichoi.tv/*",
+        "https://hoichoi.tv/*",
+        "https://www.aha.video/*",
+        "https://www.sunnxt.com/*",
+        "https://www.hbomax.com/*",
+        "https://play.hbomax.com/*",
+        "https://www.paramountplus.com/*",
+        "https://www.peacocktv.com/*",
+        "https://www.hulu.com/*",
+        "https://www.disneyplus.com/*"
+      ],
+      "js": [
+        "sites.js",
+        "badge.js",
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://www.netflix.com/*"
+      ],
+      "js": [
+        "banner-title.js"
+      ],
+      "world": "MAIN",
+      "run_at": "document_idle"
+    }
+  ],
+  "minimum_chrome_version": "111"
+}

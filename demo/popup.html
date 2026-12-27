@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Demo — Toolbar Popup</title>
+  <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="../popup.css">
+  <style>
+    body {
+      width: auto;
+      min-height: 100vh;
+      display: grid;
+      grid-template-rows: auto 1fr;
+      align-items: start;
+      justify-items: center;
+    }
+    .demo-bar {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 8px 16px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 12px;
+    }
+    .demo-bar span { color: var(--text-muted); font-weight: 600; }
+    .demo-bar a { font-size: 12px; }
+    .popup-frame {
+      margin: 40px 16px;
+      width: 300px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--bg);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body>
+  <nav class="demo-bar" aria-label="Demo states">
+    <span>State:</span>
+    <a href="?state=empty">Not set up</a>
+    <a href="?state=half">Half done</a>
+    <a href="?state=done">Done</a>
+    <span>|</span>
+    <a href="./index.html">Browse demo</a>
+    <a href="./options.html?state=half">Options demo</a>
+  </nav>
+  <div id="popup-frame" class="popup-frame"></div>
+  <script src="./popup-stub.js"></script>
+  <script type="module">
+    const res = await fetch("../popup.html");
+    const html = await res.text();
+    const doc = new DOMParser().parseFromString(html, "text/html");
+    for (const img of doc.querySelectorAll('img[src^="icons/"]')) {
+      img.setAttribute("src", `../${img.getAttribute("src")}`);
+    }
+    const frame = document.getElementById("popup-frame");
+    for (const node of Array.from(doc.body.childNodes)) {
+      if (node.tagName === "SCRIPT") continue;
+      frame.append(document.adoptNode(node));
+    }
+    // Keep window.close a no-op inside the standalone demo preview.
+    window.close = () => {};
+    await import("../popup.js");
+  </script>
+</body>
+</html>

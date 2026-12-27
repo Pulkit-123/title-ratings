@@ -1,0 +1,11 @@
+# Working notes and store assets stay local
+store/
+screenshots/
+website/
+journeys/
+FLOW.md
+HANDOFF.md
+TESTING.md
+STORE.md
+.DS_Store
+node_modules/

@@ -1,0 +1,16 @@
+.guide { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 32px; }
+.step { display: grid; gap: 8px; min-width: 0; }
+.step h3 { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 16px; }
+.step p { margin: 0; }
+.copy { display: block; margin-top: 8px; padding: 8px 12px; background: var(--surface-subtle); border-radius: var(--radius); user-select: all; }
+.copy::before, .copy::after { content: none; }
+.mock { margin: 0; border: 1px solid var(--border-strong); border-radius: var(--radius); overflow: hidden; }
+.mock-bar { display: flex; align-items: center; gap: 4px; padding: 8px; background: var(--surface-subtle); font-size: 12px; color: var(--text-muted); }
+.mock-bar i { width: 8px; height: 8px; border-radius: 50%; background: var(--text-muted); opacity: 0.4; }
+.mock-bar span { margin-left: 8px; min-width: 0; overflow-wrap: anywhere; }
+.mock-body { display: grid; gap: 8px; justify-items: start; padding: 16px; }
+.mock-field { display: grid; gap: 4px; width: 100%; max-width: 320px; font-size: 12px; }
+.mock-field span { min-height: 32px; padding: 4px 8px; border: 1px solid var(--border-strong); border-radius: 4px; color: var(--text-muted); font-size: 14px; }
+.mock-menu, .mock-title { font-size: 14px; color: var(--text-muted); }
+.mock-btn { padding: 4px 16px; border-radius: 4px; background: var(--surface-subtle); font-weight: 600; font-size: 14px; }
+.hot { outline: 3px solid var(--accent-fill); outline-offset: 2px; color: var(--text); font-weight: 600; }

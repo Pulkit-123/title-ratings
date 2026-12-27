@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Demo — Browse Page Badges</title>
+  <link rel="stylesheet" href="../content.css">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 32px 140px;
+      background: #111114;
+      color: #f4f4f6;
+      font: 400 14px/1.45 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #2b2b34;
+    }
+    h1 { margin: 0; font-size: 20px; }
+    .demo-note { margin: 4px 0 0; color: #b8b8c6; font-size: 13px; }
+    .demo-nav { display: flex; gap: 16px; flex-wrap: wrap; }
+    .demo-link { color: #f5c518; font-weight: 600; text-decoration: none; font-size: 13px; }
+    .demo-link:hover { text-decoration: underline; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .title-card-container {
+      position: relative;
+      border-radius: 8px;
+      background: #1a1a1f;
+    }
+    .tile-link {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      border-radius: 8px;
+      text-decoration: none;
+      color: #ffffff;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+    .tile-link:focus-visible { outline: 2px solid #f5c518; outline-offset: 2px; }
+    .tile-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.25;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .tile-state {
+      margin: 4px 0 0;
+      font-size: 12px;
+      color: #d6d6e2;
+    }
+    .art-1 { background: linear-gradient(135deg, #27374d 0%, #1a1f2b 100%); }
+    .art-2 { background: linear-gradient(135deg, #4b2833 0%, #1c1419 100%); }
+    .art-3 { background: linear-gradient(135deg, #26463a 0%, #131f1b 100%); }
+    .art-4 { background: linear-gradient(135deg, #4d3822 0%, #1f1812 100%); }
+    .art-5 { background: linear-gradient(135deg, #32324f 0%, #181822 100%); }
+    .click-log {
+      margin-top: 24px;
+      color: #b8b8c6;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Title Ratings — Browse Demo</h1>
+      <p class="demo-note">Loads the real <code>content.js</code> and <code>content.css</code> with stubbed MDBList responses for every state. First card opens automatically to preview the detail card.</p>
+    </div>
+    <nav class="demo-nav" aria-label="Demo pages">
+      <a class="demo-link" href="./options.html?state=empty">Options (not set up)</a>
+      <a class="demo-link" href="./options.html?state=half">Options (half)</a>
+      <a class="demo-link" href="./options.html?state=done">Options (done)</a>
+      <a class="demo-link" href="./popup.html?state=half">Popup demo</a>
+    </nav>
+  </header>
+
+  <main class="grid" aria-label="Demo title tiles">
+    <div class="title-card-container">
+      <a class="tile-link art-1" href="/watch/101" aria-label="12th Fail">
+        <p class="tile-title">12th Fail</p>
+        <p class="tile-state">Rated (IMDb, RT critics &amp; audience, Metacritic, Letterboxd)</p>
+      </a>
+    </div>
+    <div class="title-card-container">
+      <a class="tile-link art-2" href="/watch/102" aria-label="The Family Man">
+        <p class="tile-title">The Family Man</p>
+        <p class="tile-state">Rated (IMDb only on badge; RT audience on card)</p>
+      </a>
+    </div>
+    <div class="title-card-container">
+      <a class="tile-link art-3" href="/watch/103" aria-label="The Extraordinary Journey of the Reluctant Detective Who Accidentally Solved the Midnight Mystery on the Mumbai Express">
+        <p class="tile-title">The Extraordinary Journey of the Reluctant Detective Who Accidentally Solved the Midnight Mystery on the Mumbai Express</p>
+        <p class="tile-state">Rated (very long title)</p>
+      </a>
+    </div>
+    <div class="title-card-container">
+      <a class="tile-link art-4" href="/watch/104" aria-label="Tumbbad">
+        <p class="tile-title">Tumbbad</p>
+        <p class="tile-state">Stale saved rating + failed refresh</p>
+      </a>
+    </div>
+    <div class="title-card-container">
+      <a class="tile-link art-5" href="/watch/105" aria-label="Midnight Ferry">
+        <p class="tile-title">Midnight Ferry</p>
+        <p class="tile-state">Loading (static dots)</p>
+      </a>
+    </div>
+    <div class="title-card-container">
+      <a class="tile-link art-1" href="/watch/106" aria-label="Monsoon Letter">
+        <p class="tile-title">Monsoon Letter</p>
+        <p class="tile-state">Not rated yet</p>
+      </a>
+    </div>
+    <div class="title-card-container">
+      <a class="tile-link art-2" href="/watch/107" aria-label="Drishyam">
+        <p class="tile-title">Drishyam</p>
+        <p class="tile-state">No confident match (?) — click to pick</p>
+      </a>
+    </div>
+    <div class="title-card-container">
+      <a class="tile-link art-3" href="/watch/108" aria-label="Kantara">
+        <p class="tile-title">Kantara</p>
+        <p class="tile-state">Key missing / rejected (Set up)</p>
+      </a>
+    </div>
+    <div class="title-card-container">
+      <a class="tile-link art-4" href="/watch/109" aria-label="Sardar Udham">
+        <p class="tile-title">Sardar Udham</p>
+        <p class="tile-state">MDBList daily limit (Retry later)</p>
+      </a>
+    </div>
+    <div class="title-card-container">
+      <a class="tile-link art-5" href="/watch/110" aria-label="Panchayat">
+        <p class="tile-title">Panchayat</p>
+        <p class="tile-state">TMDB offline (Retry later)</p>
+      </a>
+    </div>
+  </main>
+
+  <p id="click-log" class="click-log">Tile clicks triggered: 0 (clicking a badge or card should keep this at 0)</p>
+
+  <script>
+    let tileClicks = 0;
+    document.querySelectorAll(".tile-link").forEach((link) => {
+      link.addEventListener("click", (event) => {
+        event.preventDefault();
+        tileClicks += 1;
+        document.getElementById("click-log").textContent =
+          `Tile clicks triggered: ${tileClicks} (last: ${link.getAttribute("aria-label")})`;
+      });
+    });
+  </script>
+  <script src="./demo-stub.js"></script>
+  <script src="../netflix.js"></script>
+<script src="../badge.js"></script>
+  <script src="../content.js"></script>
+  <script>
+    // Open the first rated card once its stubbed response renders so the card design is visible immediately.
+    const openFirstCard = () => {
+      const btn = document.querySelector('.nro-root[data-nro-id="101"] .nro-badge');
+      if (btn && btn.textContent.includes("IMDb")) {
+        btn.click();
+        return;
+      }
+      setTimeout(openFirstCard, 60);
+    };
+    setTimeout(openFirstCard, 120);
+  </script>
+</body>
+</html>

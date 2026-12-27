@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Title Ratings — Set up</title>
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main class="page">
+    <header class="page-header">
+      <div class="brand-row">
+        <img class="brand-icon" src="icons/icon48.png" width="32" height="32" alt="">
+        <div>
+          <h1>Set up Title Ratings</h1>
+          <p class="studio">by PkA Studios</p>
+          <p class="subtitle">Connect two free keys once. They stay only in your browser.</p>
+        </div>
+      </div>
+      <div class="progress-wrap" aria-live="polite">
+        <div class="progress-meta">
+          <span id="progress-text" class="progress-text">0 of 2 done</span>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <div id="progress-fill" class="progress-fill" style="width: 0%"></div>
+        </div>
+      </div>
+    </header>
+
+    <section id="success-panel" class="panel success-panel" aria-labelledby="success-heading" hidden>
+      <div class="success-copy">
+        <h2 id="success-heading">You are all set</h2>
+        <p class="help">Both keys passed. Open your streaming site to see IMDb, Rotten Tomatoes, Metacritic, and Letterboxd ratings on your tiles.</p>
+      </div>
+      <a id="open-netflix-btn" class="btn btn-primary" href="https://www.netflix.com/browse" target="_blank" rel="noopener noreferrer">Open Netflix</a>
+    </section>
+
+    <section id="tmdb-card" class="panel step-card" aria-labelledby="tmdb-heading">
+      <div class="step-head">
+        <div class="step-title-group">
+          <span id="tmdb-step-badge" class="step-number" aria-hidden="true">1</span>
+          <div>
+            <h2 id="tmdb-heading">TMDB</h2>
+            <p class="help">Finds each title so ratings match the right film or series.</p>
+          </div>
+        </div>
+        <span id="tmdb-done-pill" class="done-pill" hidden>Done</span>
+      </div>
+
+      <ol class="steps-list">
+        <li>Create a free account at <a href="https://www.themoviedb.org/signup" target="_blank" rel="noopener noreferrer">themoviedb.org/signup</a>.</li>
+        <li>Open <a href="https://www.themoviedb.org/settings/api" target="_blank" rel="noopener noreferrer">themoviedb.org/settings/api</a> on desktop.</li>
+        <li>Accept the terms and fill in the short request form.</li>
+        <li>Copy your API key (v3 key or v4 read token) and paste it below.</li>
+      </ol>
+
+      <div class="step-open-row">
+        <a class="btn btn-secondary" href="https://www.themoviedb.org/settings/api" target="_blank" rel="noopener noreferrer">Open TMDB</a>
+        <a href="guide.html#tmdb">Show me with pictures</a>
+      </div>
+
+      <form id="tmdb-form" class="key-form" novalidate>
+        <label class="field-label" for="tmdb-key">TMDB API key or read token</label>
+        <div class="input-row">
+          <input id="tmdb-key" type="password" autocomplete="off" spellcheck="false" placeholder="Paste TMDB v3 key or v4 read token">
+          <button id="tmdb-reveal" type="button" class="btn btn-secondary" aria-label="Show TMDB key">Show</button>
+          <button id="tmdb-submit" type="submit" class="btn btn-primary">Test and save</button>
+        </div>
+        <p id="tmdb-status" class="status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section id="mdblist-card" class="panel step-card" aria-labelledby="mdblist-heading">
+      <div class="step-head">
+        <div class="step-title-group">
+          <span id="mdblist-step-badge" class="step-number" aria-hidden="true">2</span>
+          <div>
+            <h2 id="mdblist-heading">MDBList</h2>
+            <p class="help">Brings IMDb, Rotten Tomatoes, Metacritic, and Letterboxd ratings (free: 1,000 a day).</p>
+          </div>
+        </div>
+        <span id="mdblist-done-pill" class="done-pill" hidden>Done</span>
+      </div>
+
+      <ol class="steps-list">
+        <li>Sign in at <a href="https://mdblist.com" target="_blank" rel="noopener noreferrer">mdblist.com</a>.</li>
+        <li>Open <a href="https://mdblist.com/preferences/" target="_blank" rel="noopener noreferrer">mdblist.com/preferences/</a> and find the API section.</li>
+        <li>Copy your API key and paste it below.</li>
+      </ol>
+
+      <div class="step-open-row">
+        <a class="btn btn-secondary" href="https://mdblist.com/preferences/" target="_blank" rel="noopener noreferrer">Open MDBList</a>
+        <a href="guide.html#mdblist">Show me with pictures</a>
+      </div>
+
+      <form id="mdblist-form" class="key-form" novalidate>
+        <label class="field-label" for="mdblist-key">MDBList API key</label>
+        <div class="input-row">
+          <input id="mdblist-key" type="password" autocomplete="off" spellcheck="false" placeholder="Paste MDBList API key">
+          <button id="mdblist-reveal" type="button" class="btn btn-secondary" aria-label="Show MDBList key">Show</button>
+          <button id="mdblist-submit" type="submit" class="btn btn-secondary">Test and save</button>
+        </div>
+        <p id="mdblist-status" class="status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="panel" aria-labelledby="toggle-heading">
+      <div class="switch-row">
+        <div>
+          <h2 id="toggle-heading">Show badges</h2>
+          <p class="help">Turn off anytime to hide all badges without removing your keys.</p>
+        </div>
+        <label class="switch">
+          <input id="enabled-toggle" type="checkbox" checked>
+          <span class="switch-track" aria-hidden="true"></span>
+          <span class="sr-only">Show badges</span>
+        </label>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="saved-heading">
+      <h2 id="saved-heading">Saved ratings</h2>
+      <p id="saved-summary" class="help">Loading saved ratings count…</p>
+      <p class="hint">Saved ratings are kept at most 7 days (MDBList rule); unrated titles are rechecked after 1 day.</p>
+      <div class="actions-row">
+        <button id="clear-btn" type="button" class="btn btn-secondary">Clear saved ratings</button>
+        <span id="clear-status" class="status" role="status" aria-live="polite"></span>
+      </div>
+      <div id="clear-confirm" class="confirm-box" hidden>
+        <p>Clear all saved ratings? Your keys and manual title picks will be kept.</p>
+        <div class="actions-row">
+          <button id="clear-confirm-btn" type="button" class="btn btn-danger">Confirm clear</button>
+          <button id="clear-cancel-btn" type="button" class="btn btn-secondary">Cancel</button>
+        </div>
+      </div>
+    </section>
+
+    <footer id="about" class="panel about" aria-labelledby="about-heading">
+      <h2 id="about-heading">About &amp; Privacy</h2>
+      <p class="help">Made by <a href="https://pulkit-agrawal.pka-studios.workers.dev/studio" target="_blank" rel="noopener noreferrer">PkA Studios</a>. <a href="https://pulkit-agrawal.pka-studios.workers.dev/projects/title-ratings" target="_blank" rel="noopener noreferrer">About this extension and its code</a>.</p>
+      <p><a class="btn btn-secondary" href="https://github.com/sponsors/Pulkit-123" target="_blank" rel="noopener noreferrer">Sponsor</a></p>
+      <p><a href="https://www.themoviedb.org" target="_blank" rel="noopener noreferrer"><img src="icons/tmdb.svg" alt="The Movie Database (TMDB)" height="12"></a></p>
+      <p class="notice-text">This extension uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB.</p>
+      <p class="help"><a href="https://mdblist.com" target="_blank" rel="noopener noreferrer">Data via MDBList</a>.</p>
+      <p class="help">Privacy: only title names are sent to TMDB and TMDB IDs to MDBList. Keys stay only in <code>chrome.storage.local</code>. No browsing history leaves your browser.</p>
+    </footer>
+  </main>
+  <script type="module" src="options.js"></script>
+</body>
+</html>
