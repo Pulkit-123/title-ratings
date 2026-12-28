@@ -15,7 +15,10 @@ Chrome Manifest V3 extension that shows IMDb, Rotten Tomatoes, Metacritic, and L
 
 Made by PkA Studios. MIT licence.
 
-## Load unpacked in Chrome
+## Install from the Chrome Web Store
+[Add Title Ratings to Chrome](https://chromewebstore.google.com/detail/title-ratings/cigohjgdnklhjeiehndgagmoapogopdd). The setup page opens automatically; then get your free keys (below).
+
+## Load unpacked in Chrome (from source)
 1. `manifest.json` declares `icons/icon16.png`, `icons/icon48.png`, and `icons/icon128.png`. To regenerate those PNGs from `icons/make-icons.mjs`:
    ```sh
    node icons/make-icons.mjs
