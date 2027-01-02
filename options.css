@@ -249,9 +249,30 @@ input[type="text"]:hover {
   }
 }
 
-.step-open-row a:not(.btn) {
-  margin-left: 8px;
-  white-space: nowrap;
+.step-open-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* The way in for a first-time user: the strongest contrast on the card in either theme. */
+.btn.btn-guide {
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--bg);
+  font-weight: 700;
+}
+
+.btn.btn-guide:hover {
+  background: var(--text);
+  opacity: 0.88;
+}
+
+.step-card.is-done .btn.btn-guide {
+  background: transparent;
+  border-color: var(--border-strong);
+  color: var(--text);
+  font-weight: 600;
 }
 
 @media (max-width: 480px) {

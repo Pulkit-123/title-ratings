@@ -1,30 +1,4 @@
-const ERROR_MESSAGES = {
-  missing_key: "Enter a key first.",
-  invalid_key: "Key rejected. Double-check the value and try again.",
-  daily_limit: "Daily limit reached (1,000 requests/day).",
-  rate_limit: "Rate limit reached. Wait a moment and try again.",
-  offline: "Offline or network error.",
-  source_down: "Source unavailable right now.",
-};
-
-function sendMessage(payload) {
-  return new Promise((resolve) => {
-    chrome.runtime.sendMessage(payload, (response) => {
-      if (chrome.runtime.lastError || !response) {
-        resolve({ ok: false, code: "offline", source: "Extension" });
-        return;
-      }
-      resolve(response);
-    });
-  });
-}
-
-function setStatus(node, text, tone) {
-  node.textContent = text;
-  node.className = "status";
-  if (tone === "ok") node.classList.add("status-ok");
-  if (tone === "err") node.classList.add("status-err");
-}
+import { ERROR_MESSAGES, sendMessage, setStatus, testAndSaveKey } from "./src/keys.mjs";
 
 function formatSavedSummary(savedCount, correctionCount) {
   const savedLabel = savedCount === 1 ? "1 saved rating" : `${savedCount} saved ratings`;
@@ -74,27 +48,12 @@ function bindStepForm(step, state, onChange) {
   step.form.addEventListener("submit", async (event) => {
     event.preventDefault();
     const key = step.input.value.trim();
-    if (!key) {
-      setStatus(step.status, ERROR_MESSAGES.missing_key, "err");
-      return;
-    }
     step.submit.disabled = true;
-    setStatus(step.status, "Testing…", "");
-    const res = await sendMessage({ type: "testKey", source: step.source, key });
-    if (!res.ok) {
-      step.submit.disabled = false;
-      const detail = ERROR_MESSAGES[res.code] || res.message || ERROR_MESSAGES.source_down;
-      setStatus(step.status, `${step.source}: ${detail}`, "err");
-      return;
-    }
-    const saveRes = await sendMessage({
-      type: "saveSettings",
-      [step.keyField]: key,
-      [step.verifiedField]: true,
-    });
+    setStatus(step.status, key ? "Testing…" : ERROR_MESSAGES.missing_key, key ? "" : "err");
+    const result = await testAndSaveKey(step.source, key);
     step.submit.disabled = false;
-    if (!saveRes.ok) {
-      setStatus(step.status, "Key worked, but could not save.", "err");
+    if (!result.ok) {
+      setStatus(step.status, result.message, "err");
       return;
     }
     state[step.keyField] = key;

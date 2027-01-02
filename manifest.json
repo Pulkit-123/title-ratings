@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Title Ratings",
-  "version": "0.27.0",
+  "version": "0.28.0",
   "description": "IMDb, Rotten Tomatoes and more on title tiles of popular streaming sites, using your own free TMDB and MDBList keys.",
   "icons": {
     "16": "icons/icon16.png",

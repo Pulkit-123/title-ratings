@@ -10,6 +10,7 @@ Chrome Manifest V3 extension that shows IMDb, Rotten Tomatoes, Metacritic, and L
 - Saved ratings refresh after 6 days and are kept at most 7 days (MDBList rule); unrated/unmatched entries are rechecked after 1 day. Stale entries within the 7-day cap stay visible if a refresh fails; expired entries are pruned on write (capped at 2,000 entries).
 - Merges duplicate in-flight lookups, limits concurrency to 3 (in `src/resolver.mjs`), and only looks up tiles near the viewport. After key changes or clearing saved ratings, offscreen tiles keep their prior settled badge instead of getting stuck on a loading badge and re-arm `IntersectionObserver`.
 - Opens the guided setup page automatically on first install, with numbered step cards, progress indicator, show/hide key fields, `Test and save`, and a success panel with `Open Netflix`.
+- A screen-by-screen key guide with real, cropped screenshots (`guide.html`, pictures in `guide/`, checked 2 Jan 2027), with paste boxes that test and save each key.
 - Toolbar popup with badge on/off switch, setup status for TMDB and MDBList, `Finish setup` or `Settings` button, and `About` link.
 - Follows system light and dark mode on the setup/settings page and toolbar popup, respects reduced motion, and keeps all keys in `chrome.storage.local`.
 
@@ -47,6 +48,7 @@ python3 -m http.server 8000
 ```
 - Browse page with every badge state and an open card: `http://localhost:8000/demo/index.html`
 - Setup & settings page: `http://localhost:8000/demo/options.html?state=empty`, `?state=half`, or `?state=done`
+- Step-by-step guide: `http://localhost:8000/demo/guide.html?state=empty` or `?state=done`
 - Toolbar popup: `http://localhost:8000/demo/popup.html?state=empty`, `?state=half`, or `?state=done`
 
 ## Tests
